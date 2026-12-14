@@ -117,6 +117,7 @@
     "scripts/tsconfig.json",
     "tsconfig.base.json",
     "tsconfig.json",
+    "vercel.json",
     "vitest.config.ts"
   ]
 }
