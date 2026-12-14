@@ -65,13 +65,44 @@ export function connect(url: string, authToken?: string): Db {
   }
 }
 
+async function hasTables(db: Db): Promise<boolean> {
+  const found = await db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'schema_migrations'")
+  if (!found.rows.length) return false
+  const latest = await db.execute('SELECT COUNT(*) AS total FROM schema_migrations')
+  return num(latest.rows[0]?.total) >= MIGRATIONS.length
+}
+
+export function withTables(db: Db): Db {
+  let ready: Promise<void> | undefined
+  const prepare = () => {
+    ready ??= (async () => {
+      if (!(await hasTables(db))) await migrate(db)
+    })().catch((error) => {
+      ready = undefined
+      throw error
+    })
+    return ready
+  }
+  return {
+    execute: async (sql, args) => {
+      await prepare()
+      return db.execute(sql, args)
+    },
+    tx: async (work) => {
+      await prepare()
+      return db.tx(work)
+    },
+    close: () => db.close(),
+  }
+}
+
 const shared = globalThis as unknown as { storeDb?: Db }
 
 export function getDb(): Db {
   if (shared.storeDb) return shared.storeDb
   const url = process.env.TURSO_DATABASE_URL
   if (!url) throw new Error('TURSO_DATABASE_URL is not set. Run "npm run setup" first, or see README.md.')
-  shared.storeDb = connect(url, process.env.TURSO_AUTH_TOKEN || undefined)
+  shared.storeDb = withTables(connect(url.trim(), process.env.TURSO_AUTH_TOKEN?.trim() || undefined))
   return shared.storeDb
 }
 

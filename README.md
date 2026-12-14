@@ -23,18 +23,16 @@ Checks: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`.
 
 ## Put it online with Vercel
 
-**Only this repository changes the database structure, and only by hand. Neither website migrates during a deployment, so they can never race.**
+1. Import this repository. Leave every build setting as it is, with Root Directory empty.
+2. Add `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. Both websites use the same values.
+3. Deploy.
 
-1. Put the live values in a local `.env` (never commit it).
-2. Run `npm run db:migrate -- --yes` once, and again only when an update says so.
-3. Run `npm run admin:create`.
-4. Import this repository and set **Root Directory** to `apps/admin`.
-5. Add these environment variables:
+The website adds any missing tables by itself the first time it opens. It never removes existing data.
 
-| Name | Value |
-| --- | --- |
-| `TURSO_DATABASE_URL` | the `libsql://` address of the shared database |
-| `TURSO_AUTH_TOKEN` | a token that can read and write that database |
-| `SHOP_URL` | the web address of the shop, used for the View shop and customer order links |
+Optional: add `SHOP_URL` with the shop's web address to get links to the shop inside the admin.
 
-For updates: migrate first, then deploy admin, then deploy the shop.
+Create the live admin account once, from this folder, with the same two values in `.env`:
+
+```bash
+npm run admin:create
+```

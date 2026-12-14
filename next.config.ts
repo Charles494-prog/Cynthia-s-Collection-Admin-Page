@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next'
-import { loadEnv, root } from '../../scripts/env.mjs'
+import { loadEnv, root } from './scripts/env.mjs'
 
 loadEnv()
 

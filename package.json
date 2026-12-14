@@ -7,18 +7,17 @@
     "node": ">=22.18"
   },
   "workspaces": [
-    "apps/admin",
     "packages/core"
   ],
   "scripts": {
     "setup": "node scripts/setup.ts",
-    "dev": "npm run dev -w @store/admin",
-    "build": "npm run build -w @store/admin",
-    "start": "npm run start -w @store/admin",
+    "dev": "next dev -p 4311",
+    "build": "next build",
+    "start": "next start -p 4311",
     "db:migrate": "node scripts/migrate.ts",
     "admin:create": "node scripts/create-admin.ts",
     "test": "vitest run",
-    "typecheck": "tsc -p packages/core && tsc -p scripts && next typegen apps/admin && tsc -p apps/admin",
+    "typecheck": "tsc -p packages/core && tsc -p scripts && next typegen && tsc -p .",
     "lint": "eslint ."
   },
   "devDependencies": {
@@ -32,5 +31,12 @@
     "typescript": "5.9",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"
+  },
+  "dependencies": {
+    "@store/core": "*",
+    "lucide-react": "^1.91.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

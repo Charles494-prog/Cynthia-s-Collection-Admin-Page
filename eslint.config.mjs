@@ -6,7 +6,7 @@ const config = [
   ...next,
   ...typescript,
   {
-    settings: { next: { rootDir: ['apps/*/'] } },
+    settings: { next: { rootDir: ['.'] } },
     rules: { '@next/next/no-img-element': 'off', '@next/next/no-location-assign-relative-destination': 'off', '@next/next/no-html-link-for-pages': 'off' },
   },
 ]
